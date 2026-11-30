@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       PriceWarden: Wrong Price Protection for WooCommerce
- * Plugin URI:        https://github.com/hoseniqbal/pricewarden
+ * Plugin URI:        https://wardenplugins.com/plugins/pricewarden/
  * Description:       Learns the normal price of every product, stops checkouts at a price far below it or at zero, and emails you about big price drops after edits and imports.
  * Version:           1.0.0
  * Requires at least: 6.2
