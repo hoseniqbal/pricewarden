@@ -77,7 +77,7 @@ class PriceWarden_Admin {
 		add_menu_page( __( 'PriceWarden', 'pricewarden' ), __( 'PriceWarden', 'pricewarden' ), self::CAP, self::PAGE, array( __CLASS__, 'render' ), $icon, 58 );
 		add_submenu_page( self::PAGE, $tabs['overview'], $tabs['overview'], self::CAP, self::PAGE, array( __CLASS__, 'render' ) );
 		foreach ( $tabs as $tab => $label ) {
-			if ( 'overview' !== $tab ) {
+			if ( ! in_array( $tab, array( 'overview', 'pro' ), true ) ) {
 				add_submenu_page( self::PAGE, $label, $label, self::CAP, 'admin.php?page=' . self::PAGE . '&tab=' . $tab );
 			}
 		}
@@ -105,7 +105,7 @@ class PriceWarden_Admin {
 			return $file;
 		}
 		$tab = self::current_tab();
-		return 'overview' === $tab ? self::PAGE : 'admin.php?page=' . self::PAGE . '&tab=' . $tab;
+		return in_array( $tab, array( 'overview', 'pro' ), true ) ? self::PAGE : 'admin.php?page=' . self::PAGE . '&tab=' . $tab;
 	}
 
 	/**

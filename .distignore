@@ -1,0 +1,8 @@
+.git
+.gitignore
+.distignore
+README.md
+DESIGN.md
+tests
+.github
+.wordpress-org
