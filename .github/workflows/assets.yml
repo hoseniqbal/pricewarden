@@ -1,0 +1,20 @@
+name: Update wordpress.org assets and readme
+
+on:
+  workflow_dispatch:
+
+jobs:
+  assets:
+    name: Push assets and readme to wordpress.org SVN
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Update assets and readme
+        uses: 10up/action-wordpress-plugin-asset-update@stable
+        env:
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SLUG: pricewarden
+          IGNORE_OTHER_FILES: true
