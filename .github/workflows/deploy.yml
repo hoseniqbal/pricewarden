@@ -4,6 +4,17 @@ on:
   push:
     tags:
       - "*"
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to deploy (must match Stable tag)"
+        required: true
+
+concurrency:
+  group: wporg-deploy
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -19,3 +30,4 @@ jobs:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
           SLUG: pricewarden
+          VERSION: ${{ github.event.inputs.version || github.ref_name }}
