@@ -26,7 +26,7 @@ PriceWarden watches every price for you.
 
 = Privacy =
 
-PriceWarden stores product IDs, prices and the staff member who changed them. No customer details. No external requests.
+PriceWarden stores product IDs, prices and the staff member who changed them. No customer details. No requests to outside services. Alert emails go only to the address you choose in the settings (the site admin email by default), sent with your site's own email setup. Nothing is sent to any other service.
 
 == Installation ==
 
